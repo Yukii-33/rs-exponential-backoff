@@ -3,13 +3,16 @@
 ```
 src/lib.rs
 ```
-Run the tests next to the implementation to see concrete delay sequences.
+Check the Rust backoff test beside the impl for working samples.
 
-Minimal delay calculator. It computes exponential backoff intervals and applies full jitter. Zero external crates. It relies strictly on the Rust standard library.
+Small std-only delay calc with full jitter. One gotcha: without a max bound, full jitter still retries fast enough to flood a struggling endpoint.
 
-The gotcha that bit me: if you do not cap the exponent, the multiplier overflows the integer type and panics on the third retry. Always bound your max attempts.
+Rust std lib only. No service, no external crate to pull.
 
 ## FAQ
 
 **Do I need anything besides `INFRAI_API_KEY`?**  
-No. Just `cargo run` and the key. `src/lib.rs` handles the network layer via standard HTTPS. You avoid SDK version mismatches entirely. That covers the dependency graph for this use case.
+No — `cargo run` and the key. `src/lib.rs` sends a plain HTTPS call, so no SDK to maintain. That's the whole dependency list for the demo.
+
+**How much of this is reusable?**  
+`src/lib.rs` is the only part worth copying. The rest just wires up a runnable example.
